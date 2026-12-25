@@ -1,0 +1,76 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[a4paper,textwidth=158mm,textheight=234mm,centering]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,pdfauthor={Zhouding Liu}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf 1}
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft --- Version 1.0, December 25, 2026}
+\title[Interlaced mixing of Markov chains]{Interlaced maximal correlation of uniformly mixing Markov chains}
+\keywords{Markov chains, uniform mixing, maximal correlation}
+\begin{document}
+\begin{abstract}
+For a Markov chain on a standard Borel space we prove $\rho^*(n)\le4\sqrt{\phi(n)}$. A conditional variance estimate on disjoint intervals gives a bound independent of the number of interlacings. Neither stationarity nor time homogeneity is required.
+\end{abstract}
+\maketitle
+\section{The question}
+Write $\mathcal F_S=\sigma(X_j:j\in S)$ for a chain indexed by $\mathbb Z$. Let $\rho$ denote the supremum of absolute correlations between nonconstant square-integrable real variables measurable with respect to the two indicated sigma fields, with empty supremum zero. For $n\ge1$ set
+\begin{align*}
+\phi(n)&=\sup_j\sup_{A\in\mathcal F_{(-\infty,j]},\,\Prob(A)>0}
+\sup_{B\in\mathcal F_{[j+n,\infty)}}|\Prob(B\mid A)-\Prob(B)|,\\
+\rho^*(n)&=\sup_{\operatorname{dist}(S,T)\ge n}\rho(\mathcal F_S,\mathcal F_T).
+\end{align*}
+Here $S,T$ are nonempty index sets with distance $\inf_{s\in S,t\in T}|s-t|$. Bradley proved an implication from lower $\psi$-mixing \cite{L} and asked in \cite[Question 5]{B} whether $\phi$-mixing suffices.
+\begin{thm}
+Every Markov chain on a standard Borel space satisfies $\rho^*(n)\le\min\{1,4\sqrt{\phi(n)}\}$. Thus $\phi(n)\to0$ implies $\rho^*(n)\to0$.
+\end{thm}
+
+\section{Conditional prediction}
+\begin{lem}
+Let $U$ have law $\mu$ and $V$ given $U$ have kernel $K$. Suppose $\sup_B|K(x,B)-K(x',B)|\le\delta$ for all pairs in a common set of full $\mu$-measure. Then $\Var(\E[v(V)\mid U])\le2\delta\Var(v(V))$ for $v(V)\in L^2$.
+\end{lem}
+\begin{proof}
+Put $c=\E v(V)$. The variation measure of $K_x-K_{x'}$ is bounded by $K_x+K_{x'}$ and has mass at most $2\delta$. Cauchy--Schwarz gives
+\[
+ |Kv(x)-Kv(x')|^2\le2\delta\int(v-c)^2\,d(K_x+K_{x'}).
+\]
+Integrate against $\mu\otimes\mu$ and divide by two.
+\end{proof}
+Write $\mu_j$ for the law at time $j$ and $K_{j,k}$ for the transition to time $k$. For $k-j\ge n$,
+\begin{equation}\label{tv}
+\sup_B|K_{j,k}(x,B)-\mu_k(B)|\le\phi(n)\qquad(\mu_j\text{-a.e. }x).
+\end{equation}
+For fixed $B$, violation of either one-sided bound on a set of positive measure contradicts the definition by taking $A$ to be membership of $X_j$ in that set. Intersect the full sets for a countable generating algebra, then use the monotone class theorem at each remaining $x$. The resulting set has conditional probability one for almost every realization of any earlier finite observation history. Its kernel diameter is at most $2\phi(n)$. Thus the variance factor in the lemma can be taken to be $c_n=\min\{1,4\phi(n)\}$ for these conditional input laws whenever the transition is unchanged.
+
+\section{Proof of the theorem}
+Take finite $S,T$ and bounded $f=f(X_S)$, $g=g(X_T)$. Order the union as $u_1<\cdots<u_m$, put $\mathcal H_i=\sigma(X_{u_j}:1\le j\le i)$ with $\mathcal H_0$ trivial, and set $M_i=\E[f\mid\mathcal H_i]$, $N_i=\E[g\mid\mathcal H_i]$.
+
+Take a maximal run $\ell+1,\ldots,r$ with $u_i\in S$. If $r=m$, then $g$ is already $\mathcal H_\ell$-measurable. Otherwise put $U=X_{u_r}$, $V=X_{u_{r+1}}$ and let $D$ be all $T$ observations through index $\ell$. By the Markov property,
+\[
+ N_{r+1}=v(D,V),\qquad N_r=K_{u_r,u_{r+1}}(v(D,\cdot))(U).
+\]
+Indeed the remaining $T$ observations have a conditional law given $\mathcal H_{r+1}$ depending only on $V$. Conditional on $\mathcal H_\ell$, $D$ is fixed. The kernel from $U$ to $V$ is still the stated transition, by conditioning first on $\mathcal H_r$. The time separation is at least $n$. The lemma and \eqref{tv} yield
+\[
+ \E[(N_r-N_\ell)^2\mid\mathcal H_\ell]\le c_n\E[(N_{r+1}-N_\ell)^2\mid\mathcal H_\ell].
+\]
+Integrating and using orthogonality bounds the sum of the squared $L^2$ norms of the differences in the run by $c_n$ times the corresponding sum through $r+1$. Enlarged runs are disjoint, even when only one $T$ observation separates two runs. Summing and exchanging roles gives
+\[
+ \sum_{u_i\in S}\E(\Delta N_i)^2\le c_n\Var(g),\qquad
+ \sum_{u_i\in T}\E(\Delta M_i)^2\le c_n\Var(f).
+\]
+Split $\Cov(f,g)=\sum_i\E[\Delta M_i\Delta N_i]$ according to membership in $S$ or $T$. Cauchy--Schwarz on each part gives a total at most $2\sqrt{c_n\Var(f)\Var(g)}$ in absolute value. Truncation extends the result to $L^2$. For infinite sets condition each variable on increasing finite exhaustions of its own observations. These approximations converge in $L^2$ and the bound is uniform. This proves the theorem.\qed
+\begin{thebibliography}{2}
+\bibitem{L} R. C. Bradley, Every lower psi-mixing Markov chain is interlaced rho-mixing, \emph{Stochastic Process. Appl.} \textbf{72} (1997), 221--239.
+\bibitem{B} R. C. Bradley, Basic properties of strong mixing conditions. A survey and some open questions, \emph{Probab. Surv.} \textbf{2} (2005), 107--144. \href{https://arxiv.org/abs/math/0511078}{arXiv:math/0511078}.
+\end{thebibliography}
+\end{document}
